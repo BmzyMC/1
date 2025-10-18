@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>\n    <meta name="requires-login" content="false">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bmzy.pw | Minecraft资源分享站">
+    <meta name="keywords" content="Minecraft,资源分享,模组,整合包">
+    <meta name="author" content="Bmzy.pw">
+    <title>Bmzy.pw | Minecraft资源分享站</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="responsive.css">
+    <script src="https://g.alicdn.com/code/lib/vue/3.2.33/vue.global.min.js"></script>
+    <script src="/js/login_handler.js"></script>
+    <script src="responsive.js" defer></script>
+    <style>
+        :root {
+            --primary: #42c990;
+            --primary-dark: #369870;
+            --secondary: #6366f1;
+            --accent: #f59e0b;
+            --background: #0a1a15;
+            --surface: #152b24;
+            --surface-light: #1e3c33;
+            --text: #e0f0e9;
+            --text-muted: #8a9e96;
+            --border: #2a4d41;
+            --border-radius: 12px;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-pixel: 'Courier New', monospace;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(66, 201, 144, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 20%),
+                linear-gradient(to bottom, #0a1a15, #081710);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            font-family: var(--font-pixel);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(66, 201, 144, 0.3)); }
+            to { filter: drop-shadow(0 0 20px rgba(66, 201, 144, 0.6)); }
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+        
+        .minecraft-character {
+            font-size: 5rem;
+            margin: 30px 0;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: var(--transition);
+            filter: drop-shadow(0 0 15px rgba(66, 201, 144, 0.4));
+        }
+        
+        .minecraft-character:hover {
+            transform: scale(1.1) rotate(10deg);
+            filter: drop-shadow(0 0 25px rgba(66, 201, 144, 0.8));
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .buttons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .main-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--surface), var(--surface-light));
+            color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .main-btn:hover::before {
+            left: 100%;
+        }
+        
+        .main-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(66, 201, 144, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .btn-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .btn-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .btn-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .external-indicator {
+            display: inline-block;
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+        
+        /* 实时人数小贴纸 */
+        .player-widget {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(21, 43, 36, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            padding: 15px 20px;
+            min-width: 200px;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .player-widget:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .widget-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .server-info-widget {
+            margin-bottom: 15px;
+        }
+        
+        .server-name {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .player-count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            text-align: center;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .status-online {
+            background: #42c990;
+            box-shadow: 0 0 10px rgba(66, 201, 144, 0.5);
+        }
+        
+        .status-offline {
+            background: #f87171;
+            box-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+        }
+        
+        .widget-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 10px 0;
+        }
+        
+        .pixel-divider {
+            height: 6px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            margin: 40px auto;
+            width: 80%;
+            border: none;
+            border-radius: 3px;
+            box-shadow: 0 2px 10px rgba(66, 201, 144, 0.3);
+        }
+        
+        footer {
+            margin-top: 60px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .author-credit {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .author-credit a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .author-credit a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+        
+        .version-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .version-btn {
+            background: var(--surface);
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-family: var(--font-body);
+        }
+        
+        .version-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(66, 201, 144, 0.3);
+        }
+        
+        .version-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(66, 201, 144, 0.3);
+        }
+        
+        /* DNS刷新按钮样式 */
+        .dns-refresh-btn {
+            background: var(--surface);
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 10px 16px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .dns-refresh-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(66, 201, 144, 0.3);
+        }
+        
+        .dns-refresh-btn:active {
+            transform: translateY(0);
+        }
+        
+        .dns-status {
+            font-size: 0.8rem;
+            margin-top: 8px;
+            color: var(--text-muted);
+            min-height: 20px;
+        }
+        
+        .dns-success {
+            color: var(--primary);
+        }
+        
+        .dns-error {
+            color: #f87171;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .minecraft-character {
+                font-size: 3.5rem;
+            }
+            
+            .buttons-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .player-widget {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin: 20px auto;
+                max-width: 300px;
+            }
+            
+            .version-selector {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .version-btn {
+                width: 100%;
+            }
+        }
+        
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* 登录相关样式 */
+        .auth-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .login-btn,
+        .logout-btn {
+            background: linear-gradient(135deg, var(--surface), var(--surface-light));
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 10px;
+        }
+        
+        .login-btn:hover,
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(66, 201, 144, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .register-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(66, 201, 144, 0.5);
+        }
+        
+        .user-menu {
+            background: linear-gradient(135deg, var(--surface), var(--surface-light));
+            border: 2px solid var(--border);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+            min-width: 200px;
+        }
+        
+        .username-display {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .auth-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 10px 0;
+        }
+        
+        /* 邮件验证模态框样式 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 云盘样式 */
+        .cloud-drive-container {
+            background: linear-gradient(135deg, var(--surface), var(--surface-light));
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .cloud-drive-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .cloud-drive-header h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .cloud-drive-storage-info {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .storage-progress-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .storage-progress-bar {
+            flex: 1;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .storage-progress {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .storage-text {
+            color: var(--text);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .cloud-drive-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            background-color: rgba(66, 201, 144, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary);
+            color: var(--background);
+            transform: translateY(-2px);
+        }
+
+        .cloud-drive-content {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-radius: var(--border-radius);
+            padding: 15px;
+        }
+
+        .current-path {
+            color: var(--text);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .file-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .file-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .file-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .file-name {
+            color: var(--text);
+            font-size: 0.9rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* 登录提示弹窗样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--surface), var(--surface-light));
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+            border: 2px solid var(--border);
+        }
+
+        .modal-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+    </style>
+    <script src="js/client_auth.js" defer></script>\n</head>
+<body>
+    <!-- 实时人数小贴纸 -->
+    <div class="player-widget">
+        <div class="widget-title">🎮 服务器状态</div>
+        <div class="server-info-widget">
+            <div class="server-name">
+                <span class="status-indicator status-offline" id="java-status"></span>
+                Java服务器
+            </div>
+            <div class="player-count" id="java-players">
+                <span class="loading"></span>
+            </div>
+        </div>
+        <div class="widget-divider"></div>
+        <div class="server-info-widget">
+            <div class="server-name">
+                <span class="status-indicator status-offline" id="bedrock-status"></span>
+                基岩版服务器
+            </div>
+            <div class="player-count" id="bedrock-players">
+                <span class="loading"></span>
+            </div>
+        </div>
+        <!-- DNS刷新按钮 -->
+        <div class="widget-divider"></div>
+        <button class="dns-refresh-btn" id="dns-refresh">
+            <i class="fas fa-sync-alt"></i> 刷新本地DNS
+        </button>
+        <div class="dns-status" id="dns-status"></div>
+    </div>
+
+    <!-- 登录/注册按钮容器 -->
+    <div class="auth-container">
+        <a href="/login.html" id="login-button" class="login-btn">
+            <i class="fas fa-user"></i> 登录
+        </a>
+        <a href="/register.html" id="register-button" class="register-btn">
+            <i class="fas fa-user-plus"></i> 注册
+        </a>
+        <button id="logout-button" class="logout-btn" style="display: none;">
+            <i class="fas fa-sign-out-alt"></i> 登出
+        </button>
+        <div id="user-menu" style="display: none;">
+            <div class="username-display" id="username-display"></div>
+            <div class="auth-divider"></div>
+            <!-- 这里可以添加用户菜单的其他选项 -->
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="logo">Bmzy.pw</h1>
+        <p class="tagline">🎯 Minecraft 资源分享站</p>
+        
+        <div class="minecraft-character">⛏️</div>
+        
+        <div class="buttons-container">
+            <a href="https://bmzy.pw/server" target="_blank" class="main-btn">
+                <div class="btn-icon">🔗</div>
+                <div class="btn-title">Bmzy.pw 服务器信息<span class="external-indicator">↗</span></div>
+                <div class="btn-desc">访问Bmzy.pw服务器信息和指南</div>
+            </a>
+            
+            <a href="https://blog.bmzy.pw" target="_blank" class="main-btn">
+                <div class="btn-icon">📝</div>
+                <div class="btn-title">博客<span class="external-indicator">↗</span></div>
+                <div class="btn-desc">阅读最新的Minecraft相关文章</div>
+            </a>
+            
+            <a href="#" id="minecraft-btn" class="main-btn">
+                <div class="btn-icon">🎮</div>
+                <div class="btn-title">Minecraft 网页版</div>
+                <div class="btn-desc">选择版本开始游戏</div>
+                
+                <div class="version-selector">
+                    <button class="version-btn active" data-version="1.8">1.8</button>
+                    <button class="version-btn" data-version="1.12">1.12</button>
+                </div>
+            </a>
+            
+            <a href="https://bmzy.pw/to/bace" target="_blank" class="main-btn">
+                <div class="btn-icon">🎨</div>
+                <div class="btn-title">蔚蓝档案LOGO生成器<span class="external-indicator">↗</span></div>
+                <div class="btn-desc">创建自定义蔚蓝档案风格LOGO</div>
+            </a>
+            
+            <a href="https://bbs.bmzy.pw" target="_blank" class="main-btn">
+                <div class="btn-icon">💬</div>
+                <div class="btn-title">社区论坛<span class="external-indicator">↗</span></div>
+                <div class="btn-desc">与其他玩家交流和分享经验</div>
+            </a>
+
+            <!-- 云盘入口按钮 -->
+            <button id="cloud-drive-btn" class="main-btn">
+                <div class="btn-icon">☁️</div>
+                <div class="btn-title">我的云盘</div>
+                <div class="btn-desc">安全存储和管理您的文件</div>
+            </button>
+        </div>
+
+        <!-- 云盘组件 (初始隐藏) -->
+        <div id="cloud-drive-container" class="cloud-drive-container" style="display: none;">
+            <div class="cloud-drive-header">
+                <h3>我的云盘</h3>
+                <button id="close-cloud-drive" class="close-btn">✕</button>
+            </div>
+            
+            <div class="cloud-drive-storage-info">
+                <div class="storage-progress-container">
+                    <div class="storage-progress-bar">
+                        <div id="storage-progress" class="storage-progress" style="width: 35%;"></div>
+                    </div>
+                    <div class="storage-text">
+                        <span id="storage-used">350 MB</span> / 
+                        <span id="storage-total">1 GB</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cloud-drive-actions">
+                <button id="upload-file-btn" class="action-btn">
+                    <i class="fas fa-upload"></i> 上传文件
+                </button>
+                <button id="create-folder-btn" class="action-btn">
+                    <i class="fas fa-folder-plus"></i> 创建文件夹
+                </button>
+                <input type="file" id="file-input" style="display: none;">
+            </div>
+            
+            <div class="cloud-drive-content">
+                <div id="current-path" class="current-path">路径: /</div>
+                
+                <div id="file-grid" class="file-grid">
+                    <!-- 这里将显示文件和文件夹 -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="pixel-divider"></div>
+        
+        <footer>
+            <p>© 2025 Bmzy.pw | Minecraft资源分享站</p>
+            <p><a href="https://icp.gov.moe/?keyword=20250057" target="_blank">萌ICP备20250057号</a></p>
+            <p>本网站与Mojang AB没有关联，所有链接将在新窗口中打开</p>
+            <div class="footer-links">
+                <a href="https://discord.gg/example" title="Discord"><i class="fab fa-discord"></i></a>
+                <a href="https://github.com/example" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://t.me/example" title="Telegram"><i class="fab fa-telegram"></i></a>
+            </div>
+            <!-- 蔚蓝档案LOGO生成器作者信息 -->
+            <div class="author-credit">
+                蔚蓝档案LOGO生成器由 <a href="https://bluearchive.cc/" target="_blank" title="访问作者网站">BlueArchive.cc</a> 提供
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // 版本选择功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const versionButtons = document.querySelectorAll('.version-btn');
+            const minecraftBtn = document.getElementById('minecraft-btn');
+            const dnsRefreshBtn = document.getElementById('dns-refresh');
+            const dnsStatus = document.getElementById('dns-status');
+            
+            // 检查用户登录状态
+            checkUserLoginStatus();
+            
+            // 每30秒检查一次登录状态，确保状态同步
+            setInterval(checkUserLoginStatus, 30000);
+            
+            // 版本链接
+            const links = {
+                '1.8': 'http://bmzy.pw/mcweb/1.8',
+                '1.12': 'http://bmzy.pw/mcweb/1.12'
+            };
+            
+            let currentVersion = '1.8';
+            
+            versionButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); // 防止事件冒泡
+                    
+                    const version = this.getAttribute('data-version');
+                    currentVersion = version;
+                    
+                    // 更新活动按钮状态
+                    versionButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Minecraft按钮点击事件
+            minecraftBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open(links[currentVersion], '_blank');
+            });
+            
+            // DNS刷新按钮点击事件
+            dnsRefreshBtn.addEventListener('click', function() {
+                refreshDNS();
+            });
+            
+            // 添加登出按钮点击事件
+            document.getElementById('logout-button').addEventListener('click', function() {
+                logoutUser();
+            });
+            
+            // 添加按钮点击效果
+            const buttons = document.querySelectorAll('.main-btn');
+            buttons.forEach(button => {
+                button.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.98) translateY(-5px)';
+                });
+                
+                button.addEventListener('mouseup', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+            
+            // 获取服务器状态
+            fetchServerStatus();
+            
+            // 每30秒更新一次
+            setInterval(fetchServerStatus, 30000);
+        });
+        
+        // 获取服务器状态函数
+        async function fetchServerStatus() {
+            try {
+                // 获取Java服务器状态
+                const javaResponse = await fetch('https://api.mcsrvstat.us/3/bmzy.pw');
+                const javaData = await javaResponse.json();
+                
+                const javaStatus = document.getElementById('java-status');
+                const javaPlayers = document.getElementById('java-players');
+                
+                if (javaData.online) {
+                    javaStatus.className = 'status-indicator status-online';
+                    javaPlayers.textContent = `${javaData.players.online}/${javaData.players.max}`;
+                } else {
+                    javaStatus.className = 'status-indicator status-offline';
+                    javaPlayers.textContent = '离线';
+                }
+                
+                // 获取基岩版服务器状态
+                const bedrockResponse = await fetch('https://api.mcsrvstat.us/bedrock/3/be.bmzy.pw:22432');
+                const bedrockData = await bedrockResponse.json();
+                
+                const bedrockStatus = document.getElementById('bedrock-status');
+                const bedrockPlayers = document.getElementById('bedrock-players');
+                
+                if (bedrockData.online) {
+                    bedrockStatus.className = 'status-indicator status-online';
+                    bedrockPlayers.textContent = `${bedrockData.players.online}/${bedrockData.players.max}`;
+                } else {
+                    bedrockStatus.className = 'status-indicator status-offline';
+                    bedrockPlayers.textContent = '离线';
+                }
+                
+            } catch (error) {
+                console.error('获取服务器状态失败:', error);
+                document.getElementById('java-players').textContent = '错误';
+                document.getElementById('bedrock-players').textContent = '错误';
+            }
+        }
+        
+        // 刷新DNS函数
+        function refreshDNS() {
+            const dnsStatus = document.getElementById('dns-status');
+            const dnsRefreshBtn = document.getElementById('dns-refresh');
+            
+            // 禁用按钮并显示加载状态
+            dnsRefreshBtn.disabled = true;
+            dnsRefreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 刷新中...';
+            dnsStatus.textContent = '正在刷新DNS缓存...';
+            dnsStatus.className = 'dns-status';
+            
+            // 要刷新的域名列表
+            const domains = [
+                'bmzy.pw',
+                'blog.bmzy.pw',
+                'bbs.bmzy.pw',
+                'be.bmzy.pw',
+                'api.mcsrvstat.us'
+            ];
+            
+            let completed = 0;
+            let failed = 0;
+            
+            // 为每个域名创建随机URL以绕过缓存
+            domains.forEach(domain => {
+                const timestamp = new Date().getTime();
+                const random = Math.random().toString(36).substring(2, 15);
+                const url = `https://${domain}/?refresh=${timestamp}&r=${random}`;
+                
+                // 使用Image对象发起请求，不关心结果，只为了刷新DNS
+                const img = new Image();
+                img.onload = img.onerror = function() {
+                    completed++;
+                    updateDNSStatus(completed, failed, domains.length);
+                };
+                
+                // 设置超时
+                setTimeout(() => {
+                    if (!img.complete) {
+                        failed++;
+                        updateDNSStatus(completed, failed, domains.length);
+                    }
+                }, 5000);
+                
+                img.src = url;
+            });
+            
+            // 更新DNS刷新状态
+            function updateDNSStatus(completed, failed, total) {
+                if (completed + failed >= total) {
+                    if (failed === 0) {
+                        dnsStatus.textContent = 'DNS刷新成功！';
+                        dnsStatus.className = 'dns-status dns-success';
+                    } else {
+                        dnsStatus.textContent = `DNS刷新完成（${completed}成功，${failed}失败）`;
+                        dnsStatus.className = 'dns-status dns-error';
+                    }
+                    
+                    // 恢复按钮状态
+                    setTimeout(() => {
+                        dnsRefreshBtn.disabled = false;
+                        dnsRefreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> 刷新本地DNS';
+                    }, 1000);
+                }
+            }
+            
+            // 如果5秒后还没有完成，强制结束
+            setTimeout(() => {
+                if (dnsRefreshBtn.disabled) {
+                    updateDNSStatus(completed, failed, domains.length);
+                }
+            }, 5000);
+        }
+    </script>
+    <script>
+        // 检查用户登录状态
+        function checkUserLoginStatus() {
+            fetch('auth_functions.php?action=check_login')
+                .then(response => response.json())
+                .then(data => {
+                    const loginButton = document.getElementById('login-button');
+                    const registerButton = document.getElementById('register-button');
+                    const logoutButton = document.getElementById('logout-button');
+                    const userMenu = document.getElementById('user-menu');
+                    const usernameDisplay = document.getElementById('username-display');
+                    
+                    if (data.logged_in) {
+                        // 用户已登录
+                        loginButton.style.display = 'none';
+                        registerButton.style.display = 'none';
+                        logoutButton.style.display = 'inline-flex';
+                        userMenu.style.display = 'block';
+                        
+                        // 显示用户名
+                        if (data.username) {
+                            usernameDisplay.textContent = `欢迎，${data.username}`;
+                        }
+                    } else {
+                        // 用户未登录
+                        loginButton.style.display = 'inline-flex';
+                        registerButton.style.display = 'inline-flex';
+                        logoutButton.style.display = 'none';
+                        userMenu.style.display = 'none';
+                    }
+                })
+                .catch(error => {
+                    console.error('检查登录状态失败:', error);
+                });
+        }
+        
+        // 用户登出函数
+        function logoutUser() {
+            fetch('auth_functions.php?action=logout', {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // 登出成功后刷新页面或更新UI
+                    checkUserLoginStatus();
+                    // 可以显示一个短暂的成功消息
+                    const notification = document.createElement('div');
+                    notification.style.position = 'fixed';
+                    notification.style.bottom = '20px';
+                    notification.style.left = '50%';
+                    notification.style.transform = 'translateX(-50%)';
+                    notification.style.backgroundColor = 'rgba(66, 201, 144, 0.9)';
+                    notification.style.color = 'white';
+                    notification.style.padding = '10px 20px';
+                    notification.style.borderRadius = '8px';
+                    notification.style.zIndex = '10000';
+                    notification.textContent = '已成功登出';
+                    document.body.appendChild(notification);
+                    
+                    // 3秒后移除通知
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 3000);
+                } else {
+                    console.error('登出失败:', data.message);
+                }
+            })
+            .catch(error => {
+                console.error('登出请求失败:', error);
+            });
+        }
+    </script>
+</body>
+</html>
